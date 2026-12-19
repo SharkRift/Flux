@@ -1,0 +1,21 @@
+[package]
+name = "flux"
+version = "0.1.0"
+edition = "2021"
+license = "BSD-3-Clause"
+authors = ["Nutmeg <nutmeg916@users.noreply.github.com>"]
+description = "A glue kernel plus an explicit compatibility matrix between BSD, Linux, Windows and Darwin personalities"
+repository = "https://github.com/SharkRift/Flux"
+
+[lib]
+name = "flux"
+path = "src/lib.rs"
+
+[[bin]]
+name = "flux-demo"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+panic = "abort"

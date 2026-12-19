@@ -1,0 +1,31 @@
+[tools]
+rust = "nightly"
+
+[tasks.build]
+description = "Build the Flux library and host-demo binary"
+run = "cargo build"
+
+[tasks.demo]
+description = "One-command proof: matrix -> routing -> glue gate -> distro plan"
+run = "cargo run --quiet --bin flux-demo"
+
+[tasks.test]
+description = "Host logic suites for every core module"
+run = """
+set -e
+cargo test --lib
+cargo test --test matrix_integration
+"""
+
+[tasks.check]
+description = "Format audit + build + all host tests"
+run = """
+set -e
+cargo fmt -- --check
+cargo build
+mise run test
+"""
+
+[tasks.clean]
+description = "Remove build tree"
+run = "rm -rf target"
